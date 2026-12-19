@@ -1,0 +1,6 @@
+{
+  "name": "MedVault",
+  "description": "Real-time computer vision medical storage and expiration tracking system with offline detection and extreme-environment sensor telemetry for space, bio, marine, nuclear, motorsports, and mega yachts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

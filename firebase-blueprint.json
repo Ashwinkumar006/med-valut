@@ -1,0 +1,277 @@
+{
+  "entities": {
+    "MedicationItem": {
+      "title": "MedicationItem",
+      "description": "Tracked medical asset detected via on-device computer vision or barcode/OCR scan with sector environmental tolerances and expiration telemetry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "name": {
+          "type": "string",
+          "description": "Medication or medical countermeasure name"
+        },
+        "category": {
+          "type": "string",
+          "description": "Clinical category"
+        },
+        "sector": {
+          "type": "string",
+          "enum": ["SPACE", "BIO", "MARINE", "NUCLEAR", "MOTORSPORTS", "MEGA_YACHT"],
+          "description": "Target extreme environment sector"
+        },
+        "compartment": {
+          "type": "string",
+          "description": "Storage compartment or cryo-bay identifier"
+        },
+        "lotNumber": {
+          "type": "string",
+          "description": "Manufacturer lot or batch identifier"
+        },
+        "barcodeValue": {
+          "type": "string",
+          "description": "Optional scanned barcode or GS1 DataMatrix value"
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Unit count in vault"
+        },
+        "expiryEpochMs": {
+          "type": "integer",
+          "description": "Expiration timestamp in UTC epoch milliseconds"
+        },
+        "expirationText": {
+          "type": "string",
+          "description": "ISO date string YYYY-MM-DD"
+        },
+        "minTempC": {
+          "type": "number",
+          "description": "Minimum safe storage temperature in Celsius"
+        },
+        "maxTempC": {
+          "type": "number",
+          "description": "Maximum safe storage temperature in Celsius"
+        },
+        "maxGForce": {
+          "type": "number",
+          "description": "Maximum tolerable shock/acceleration in G"
+        },
+        "alertLeadDays": {
+          "type": "integer",
+          "description": "Days prior to expiration to trigger pre-expiry alert"
+        },
+        "detectionSource": {
+          "type": "string",
+          "enum": ["ML_OBJECT_OCR", "BARCODE_OCR", "MANUAL"],
+          "description": "Acquisition method"
+        },
+        "scanConfidence": {
+          "type": "number",
+          "description": "On-device vision detection confidence 0.0 to 1.0"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional handling instructions"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "EXPIRING_SOON", "EXPIRED", "QUARANTINED", "CONSUMED"],
+          "description": "Current medication lifecycle status"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on update (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "category",
+        "sector",
+        "compartment",
+        "lotNumber",
+        "quantity",
+        "expiryEpochMs",
+        "expirationText",
+        "minTempC",
+        "maxTempC",
+        "maxGForce",
+        "alertLeadDays",
+        "detectionSource",
+        "scanConfidence",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TelemetrySnapshot": {
+      "title": "TelemetrySnapshot",
+      "description": "Immutable hardware sensor telemetry snapshot synced for remote monitoring.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "sector": {
+          "type": "string",
+          "enum": ["SPACE", "BIO", "MARINE", "NUCLEAR", "MOTORSPORTS", "MEGA_YACHT"]
+        },
+        "stationName": {
+          "type": "string"
+        },
+        "temperatureC": {
+          "type": "number"
+        },
+        "pressureHpa": {
+          "type": "number"
+        },
+        "humidityPct": {
+          "type": "number"
+        },
+        "lightLux": {
+          "type": "number"
+        },
+        "gForcePeak": {
+          "type": "number"
+        },
+        "magneticUt": {
+          "type": "number"
+        },
+        "stabilityScore": {
+          "type": "integer"
+        },
+        "excursionFlag": {
+          "type": "boolean"
+        },
+        "excursionReason": {
+          "type": "string"
+        },
+        "sensorMode": {
+          "type": "string",
+          "enum": ["HARDWARE_LIVE", "HARDWARE_PARTIAL"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "sector",
+        "stationName",
+        "temperatureC",
+        "pressureHpa",
+        "humidityPct",
+        "lightLux",
+        "gForcePeak",
+        "magneticUt",
+        "stabilityScore",
+        "excursionFlag",
+        "sensorMode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VaultStation": {
+      "title": "VaultStation",
+      "description": "Sector vault profile and environmental threshold configuration for remote monitoring.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "sector": {
+          "type": "string",
+          "enum": ["SPACE", "BIO", "MARINE", "NUCLEAR", "MOTORSPORTS", "MEGA_YACHT"]
+        },
+        "stationCode": {
+          "type": "string"
+        },
+        "stationName": {
+          "type": "string"
+        },
+        "minTempC": {
+          "type": "number"
+        },
+        "maxTempC": {
+          "type": "number"
+        },
+        "maxHumidityPct": {
+          "type": "number"
+        },
+        "maxGForce": {
+          "type": "number"
+        },
+        "minPressureHpa": {
+          "type": "number"
+        },
+        "maxPressureHpa": {
+          "type": "number"
+        },
+        "alertLeadDays": {
+          "type": "integer"
+        },
+        "offlineModeEnabled": {
+          "type": "boolean"
+        },
+        "remoteSyncActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "sector",
+        "stationCode",
+        "stationName",
+        "minTempC",
+        "maxTempC",
+        "maxHumidityPct",
+        "maxGForce",
+        "minPressureHpa",
+        "maxPressureHpa",
+        "alertLeadDays",
+        "offlineModeEnabled",
+        "remoteSyncActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/medications/{medicationId}": {
+      "schema": { "$ref": "#/entities/MedicationItem" },
+      "description": "User-scoped medication inventory and expiration tracking records"
+    },
+    "/users/{userId}/telemetry_snapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/TelemetrySnapshot" },
+      "description": "User-scoped extreme-environment hardware sensor telemetry logs for remote monitoring"
+    },
+    "/users/{userId}/vault_stations/{stationId}": {
+      "schema": { "$ref": "#/entities/VaultStation" },
+      "description": "User-scoped sector vault configuration and environmental threshold profiles"
+    }
+  }
+}

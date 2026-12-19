@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">MedVault</string>
+    <string name="tagline_subtitle">Extreme-Environment Computer Vision Medical Vault</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="nav_command">Command</string>
+    <string name="nav_scanner">CV Scan</string>
+    <string name="nav_vault">Vault</string>
+    <string name="nav_telemetry">Telemetry</string>
+    <string name="status_online_synced">ONLINE // REMOTE SYNCED</string>
+    <string name="status_offline_edge">OFFLINE EDGE // CACHED</string>
+    <string name="status_pending_sync">SYNCING // QUEUED WRITES</string>
+    <string name="camera_permission_rationale">Camera access enables real-time on-device ML object detection and expiration OCR offline.</string>
+    <string name="grant_camera_permission">Enable CV Camera</string>
+    <string name="analyze_label_photo">Scan Label Photo</string>
+    <string name="notification_channel_name">Medication Expiration &amp; Sensor Alerts</string>
+    <string name="notification_channel_desc">Alerts before stored medications expire or when extreme-environment sensor thresholds are breached.</string>
+</resources>
